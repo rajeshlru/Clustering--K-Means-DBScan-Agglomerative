@@ -15,7 +15,7 @@ import BatchScoringPage from "./pages/BatchScoringPage";
 import HistoryPage from "./pages/HistoryPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+const API_BASE = import.meta.env.VITE_API_URL;
 
 const LANDING_PATH = "/landing";
 const WELCOME_STORAGE_KEY = "cg_seen_welcome";
