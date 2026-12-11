@@ -3116,7 +3116,7 @@ export default function BatchScoringPage({
                           borderColor: T.border,
                           color: T.ink,
                         }}
-                        className="cg-pop absolute right-0 z-30 mt-2 w-72 space-y-1 rounded-2xl border p-1.5 shadow-[0_30px_60px_-24px_rgba(30,41,99,.45)]"
+                        className="cg-pop absolute left-0 z-30 mt-2 w-[calc(100vw-4rem)] max-w-xs space-y-1 rounded-2xl border p-1.5 shadow-[0_30px_60px_-24px_rgba(30,41,99,.45)] sm:left-auto sm:right-0 sm:w-72"
                       >
                         {otherModels.map((otherName) => {
                           const otherMeta = MODEL_META[otherName];
@@ -3139,7 +3139,7 @@ export default function BatchScoringPage({
                               }}
                               className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-left text-xs font-bold transition-all duration-150"
                             >
-                              <span className="flex items-center gap-2.5">
+                              <span className="flex min-w-0 items-center gap-2.5">
                                 <span
                                   style={{
                                     backgroundColor: isItemHovered
@@ -3147,14 +3147,16 @@ export default function BatchScoringPage({
                                       : otherMeta.soft,
                                     color: isItemHovered ? "#FFFFFF" : dotCol,
                                   }}
-                                  className="grid h-7 w-7 place-items-center rounded-lg transition"
+                                  className="grid h-7 w-7 shrink-0 place-items-center rounded-lg transition"
                                 >
                                   <OtherIcon className="h-3.5 w-3.5" />
                                 </span>
-                                <span>Go to {otherMeta.analyticsTitle}</span>
+                                <span className="truncate">
+                                  Go to {otherMeta.analyticsTitle}
+                                </span>
                               </span>
                               <ArrowRight
-                                className="h-3.5 w-3.5 transition-transform duration-150"
+                                className="h-3.5 w-3.5 shrink-0 transition-transform duration-150"
                                 style={{
                                   transform: isItemHovered
                                     ? "translateX(3px)"

@@ -768,20 +768,20 @@ export default function AssessmentPage({
 
         .ap-head {
           position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-          gap: 18px 24px; margin-bottom: 24px; padding: clamp(22px, 3vw, 32px);
+          gap: 18px 24px; margin-bottom: 24px; padding: clamp(20px, 3vw, 32px);
           border-radius: 28px; border: 1px solid var(--line); background-color: var(--surface);
           background-image: radial-gradient(ellipse at 0% 0%, rgba(99,102,241,.14), transparent 55%), radial-gradient(ellipse at 100% 0%, rgba(14,165,233,.11), transparent 50%), radial-gradient(ellipse at 60% 130%, rgba(244,114,182,.09), transparent 55%);
           box-shadow: var(--shadow);
         }
         .ap-eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.8); border: 1px solid var(--line); font-size: 11.5px; font-weight: 700; color: var(--accent); }
         .ap-eyebrow svg { flex: none; }
-        .ap-title { margin-top: 14px; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+        .ap-title { margin-top: 14px; font-size: clamp(24px, 3.4vw, 36px); line-height: 1.12; font-weight: 800; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
         .ap-sub { margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--ink-3); line-height: 1.55; }
 
         .ap-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; max-width: 100%; }
-        .ap-seg { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(255,255,255,.85); border: 1px solid var(--line); overflow-x: auto; max-width: 100%; scrollbar-width: none; box-shadow: 0 1px 2px rgba(16,26,58,.04); }
-        .ap-seg::-webkit-scrollbar { display: none; }
-        .ap-seg button { height: 36px; padding: 0 15px; border-radius: 12px; border: 0; background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: background .2s, color .2s, transform .2s var(--ease), box-shadow .2s; }
+        .ap-seg-wrap { position: relative; max-width: 100%; }
+        .ap-seg { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: 18px; background: rgba(255,255,255,.9); border: 1px solid var(--line); max-width: 100%; box-shadow: 0 1px 2px rgba(16,26,58,.04); }
+        .ap-seg button { min-height: 36px; padding: 6px 14px; border-radius: 12px; border: 1px solid transparent; background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 700; white-space: nowrap; transition: background .2s, color .2s, transform .2s var(--ease), box-shadow .2s, border-color .2s; }
         .ap-seg button:hover { color: var(--accent); background: var(--accent-soft); }
         .ap-seg button:active { transform: scale(.96); }
         .ap-seg button[aria-pressed="true"] { background: linear-gradient(135deg, var(--accent-deep), var(--accent)); color: #fff; box-shadow: 0 8px 18px -10px rgba(79,70,229,.85); }
@@ -796,7 +796,7 @@ export default function AssessmentPage({
         @media (min-width: 1100px) { .ap-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); } }
         .ap-form { display: flex; flex-direction: column; }
         .ap-spacer { flex: 1 1 0; min-height: 24px; }
-        .ap-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(20px, 3vw, 30px); box-shadow: var(--shadow); }
+        .ap-card { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: clamp(18px, 3vw, 30px); box-shadow: var(--shadow); }
         .ap-rise-1 { animation: ap-rise .55s var(--ease) .05s both; }
         .ap-rise-2 { animation: ap-rise .55s var(--ease) .14s both; }
         .ap-rise-3 { animation: ap-rise .5s var(--ease) both; }
@@ -806,20 +806,20 @@ export default function AssessmentPage({
         .ap-section-label { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); }
         .ap-section-hint { font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
 
-        .ap-fader { position: relative; padding: 18px 18px 14px; margin: 0 -6px 10px; border-radius: 20px; border: 1px solid transparent; transition: background .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease); }
+        .ap-fader { position: relative; padding: 16px 14px 12px; margin: 0 0 10px; border-radius: 20px; border: 1px solid transparent; transition: background .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease); }
         .ap-fader:last-of-type { margin-bottom: 0; }
         .ap-fader:hover, .ap-fader[data-hot="true"] { background: var(--surface-2); border-color: var(--line); box-shadow: 0 12px 28px -24px var(--c); }
-        .ap-fader-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .ap-fader-id { display: flex; align-items: center; gap: 14px; min-width: 0; }
-        .ap-chip-icon { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border-radius: 15px; background: var(--c-soft); color: var(--c); transition: transform .35s var(--ease), background .25s; }
+        .ap-fader-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .ap-fader-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+        .ap-chip-icon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 15px; background: var(--c-soft); color: var(--c); transition: transform .35s var(--ease), background .25s; }
         .ap-fader:hover .ap-chip-icon, .ap-fader[data-hot="true"] .ap-chip-icon { transform: scale(1.06) rotate(-5deg); background: var(--c); color: #fff; }
         .ap-fader-text { min-width: 0; }
         .ap-fader-name { font-size: 15px; font-weight: 800; line-height: 1.2; color: var(--ink); }
-        .ap-fader-desc { margin-top: 4px; font-size: 12.5px; font-weight: 500; color: var(--ink-3); line-height: 1.25; }
-        .ap-fader-val { flex: none; font-size: 34px; font-weight: 800; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--c); }
+        .ap-fader-desc { margin-top: 4px; font-size: 12px; font-weight: 500; color: var(--ink-3); line-height: 1.3; }
+        .ap-fader-val { flex: none; font-size: 32px; font-weight: 800; letter-spacing: -.035em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--c); white-space: nowrap; }
         .ap-fader-val small { margin-left: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0; color: var(--ink-3); }
 
-        .ap-track { position: relative; height: 10px; margin-top: 26px; border-radius: 99px; background: var(--surface-3); box-shadow: inset 0 1px 2px rgba(16,26,58,.06); }
+        .ap-track { position: relative; height: 10px; margin-top: 24px; border-radius: 99px; background: var(--surface-3); box-shadow: inset 0 1px 2px rgba(16,26,58,.06); }
         .ap-fill { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 99px; background: linear-gradient(90deg, var(--c-glow), var(--c)); transition: width .12s ease-out; }
         .ap-bubble { position: absolute; top: -34px; transform: translateX(-50%) translateY(4px) scale(.9); padding: 3px 8px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s var(--ease); white-space: nowrap; }
         .ap-bubble::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 8px; height: 8px; background: var(--ink); transform: translateX(-50%) rotate(45deg); border-radius: 1px; }
@@ -880,21 +880,21 @@ export default function AssessmentPage({
         .ap-error button { flex: none; border: 0; background: transparent; color: inherit; opacity: .7; padding: 3px; border-radius: 8px; display: grid; place-items: center; transition: opacity .2s, background .2s; }
         .ap-error button:hover { opacity: 1; background: rgba(225,29,72,.08); }
 
-        .ap-hero { position: relative; overflow: hidden; display: flex; flex-direction: column; border-radius: 28px; padding: clamp(20px, 3vw, 30px); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); }
+        .ap-hero { position: relative; overflow: hidden; display: flex; flex-direction: column; border-radius: 28px; padding: clamp(18px, 3vw, 30px); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); color: var(--ink); }
         .ap-hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; }
         .ap-h-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
         .ap-h-title { font-size: 15px; font-weight: 800; color: var(--ink); }
         .ap-h-sub { margin-top: 4px; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
         .ap-live { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; background: #E9F8F2; color: #087A5B; font-size: 11px; font-weight: 800; }
         .ap-live i { width: 7px; height: 7px; border-radius: 50%; background: #0A8F6A; display: block; animation: ap-pulse 1.6s ease-out infinite; }
-        .ap-ring { width: 100%; max-width: 250px; margin: 22px auto; filter: drop-shadow(0 18px 26px rgba(79,70,229,.12)); }
+        .ap-ring { width: 100%; max-width: 240px; margin: 20px auto; filter: drop-shadow(0 18px 26px rgba(79,70,229,.12)); }
         .ap-ring svg { display: block; width: 100%; height: auto; }
         .ap-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-        .ap-legend-cell { padding: 12px 8px; text-align: center; min-width: 0; border-radius: 16px; border: 1px solid var(--line); background: var(--surface-2); transition: background .25s, border-color .25s, transform .25s var(--ease); }
+        .ap-legend-cell { padding: 12px 6px; text-align: center; min-width: 0; border-radius: 16px; border: 1px solid var(--line); background: var(--surface-2); transition: background .25s, border-color .25s, transform .25s var(--ease); }
         .ap-legend-cell[data-hot="true"] { background: var(--c-soft); border-color: var(--c); transform: translateY(-2px); }
-        .ap-legend-label { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--ink-3); }
-        .ap-legend-label i { width: 7px; height: 7px; border-radius: 50%; display: block; background: var(--c); }
-        .ap-legend-cell p { margin-top: 6px; font-size: 15.5px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--c); }
+        .ap-legend-label { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--ink-3); }
+        .ap-legend-label i { width: 7px; height: 7px; border-radius: 50%; display: block; background: var(--c); flex: none; }
+        .ap-legend-cell p { margin-top: 6px; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--c); }
 
         .ap-divider { height: 1px; margin: 26px 0; background: var(--line); }
 
@@ -957,9 +957,55 @@ export default function AssessmentPage({
         .ap-feat p { margin-top: 10px; font-size: 20px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); overflow-wrap: anywhere; }
 
         @media (max-width: 640px) {
-          .ap-top-right-dock { top: auto; bottom: 18px; right: 14px; }
-          .ap-top-right-dock .ap-algo-popover { top: auto; bottom: calc(100% + 10px); }
-          .ap-fader-val { font-size: 28px; }
+          .ap { padding-bottom: 76px; }
+          .ap-tools { width: 100%; justify-content: space-between; align-items: flex-start; }
+          .ap-seg-wrap { width: auto; flex: 1 1 auto; }
+          .ap-seg {
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px;
+          }
+          .ap-seg button {
+            flex: 1 1 auto;
+            white-space: normal;
+            text-align: center;
+            height: auto;
+            min-height: 34px;
+            padding: 6px 10px;
+            font-size: 11.5px;
+            border: 1px solid var(--line);
+            background: var(--surface-2);
+          }
+          .ap-seg button[aria-pressed="true"] {
+            border-color: transparent;
+            background: linear-gradient(135deg, var(--accent-deep), var(--accent));
+          }
+          .ap-top-right-dock {
+            position: fixed;
+            top: auto;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            display: flex;
+            justify-content: flex-end;
+            pointer-events: none;
+          }
+          .ap-top-right-dock > button,
+          .ap-top-right-dock > div { pointer-events: auto; }
+          .ap-top-right-dock .ap-algo-popover {
+            position: fixed;
+            left: 14px;
+            right: 14px;
+            top: auto;
+            bottom: 64px;
+            width: auto;
+            max-height: 70vh;
+            overflow-y: auto;
+          }
+          .ap-algo-pop-btns { display: grid; grid-template-columns: 1fr; }
+          .ap-algo-pop-btns .ap-btn { width: 100%; height: 40px; }
+          .ap-fader-val { font-size: 26px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1057,17 +1103,19 @@ export default function AssessmentPage({
 
         <div className="ap-tools">
           {presets.length > 0 && (
-            <div role="group" aria-label="Presets" className="ap-seg">
-              {presets.map((preset) => (
-                <button
-                  key={preset.name}
-                  type="button"
-                  aria-pressed={activePreset === preset.name}
-                  onClick={() => applyPreset(preset)}
-                >
-                  {preset.name}
-                </button>
-              ))}
+            <div className="ap-seg-wrap">
+              <div role="group" aria-label="Presets" className="ap-seg">
+                {presets.map((preset) => (
+                  <button
+                    key={preset.name}
+                    type="button"
+                    aria-pressed={activePreset === preset.name}
+                    onClick={() => applyPreset(preset)}
+                  >
+                    {preset.name}
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 

@@ -297,6 +297,35 @@ const GLOBAL_CSS = `
 .ov-skel { background: linear-gradient(90deg, #EEF1F7 0%, #F8F9FD 50%, #EEF1F7 100%); background-size: 800px 100%; animation: ovShimmer 1.3s linear infinite; }
 .ov-scroll { scrollbar-width: none; }
 .ov-scroll::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) {
+  .ov-main-tabs {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 6px !important;
+    padding: 8px !important;
+  }
+  .ov-main-tabs > button {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    padding: 9px 10px !important;
+    font-size: 11.5px !important;
+    border: 1px solid var(--line, #E4E8F1);
+    background: #F8F9FD;
+  }
+  .ov-sub-tabs {
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    gap: 6px !important;
+    padding: 6px !important;
+  }
+  .ov-sub-tabs > button {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+    text-align: center;
+    padding: 8px 8px !important;
+    font-size: 11px !important;
+  }
+}
 .ov-root button:focus-visible, .ov-root [tabindex]:focus-visible { outline: 2px solid ${T.brand}; outline-offset: 2px; }
 .ov-dot { transition: r .15s ease, fill-opacity .15s ease; }
 @media (prefers-reduced-motion: reduce) { .ov-root *, .ov-root *::before, .ov-root *::after { animation: none !important; transition: none !important; } }
@@ -1149,7 +1178,7 @@ function SegToggle({ options, value, onChange }) {
   return (
     <div
       style={{ backgroundColor: T.subtle, borderColor: T.border }}
-      className="inline-flex items-center gap-1 rounded-2xl border p-1"
+      className="inline-flex flex-wrap items-center gap-1 rounded-2xl border p-1"
     >
       {options.map((o) => {
         const Icon = o.icon;
@@ -2162,7 +2191,7 @@ export default function OverviewPage({ summary, loading, onNavigate }) {
         role="tablist"
         aria-label="Overview tabs"
         style={{ backgroundColor: T.card, borderColor: T.border }}
-        className="ov-panel ov-scroll sticky top-2 z-20 flex items-center gap-1.5 overflow-x-auto rounded-2xl border p-1.5 backdrop-blur"
+        className="ov-panel ov-scroll ov-main-tabs sticky top-2 z-20 flex items-center gap-1.5 overflow-x-auto rounded-2xl border p-1.5 backdrop-blur"
       >
         {MAIN_PILL_TABS.map((tab) => {
           const Icon = tab.icon;
@@ -2210,7 +2239,7 @@ export default function OverviewPage({ summary, loading, onNavigate }) {
                 role="tablist"
                 aria-label="4 EDA graph sub-tabs"
                 style={{ backgroundColor: T.subtle, borderColor: T.border }}
-                className="ov-scroll flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border p-1"
+                className="ov-scroll ov-sub-tabs flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border p-1"
               >
                 {FOUR_GRAPH_SUBTABS.map((sub) => {
                   const selected = activeGraphSubtab === sub.id;
